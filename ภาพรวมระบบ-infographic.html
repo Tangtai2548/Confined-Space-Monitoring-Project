@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<title>ภาพรวมระบบ</title>
+<style>
+  :root{
+    --tx:#141a1f; --dim:#5d6b77; --line:#dde4ea; --line2:#eef2f5;
+    --ok:#12854a; --warn:#9e6200; --bad:#c62a2f; --acc:#0b5fbb;
+    --okbg:#eaf7ef; --warnbg:#fdf4e3; --badbg:#fdecec; --accbg:#eaf1fb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1920px;height:1080px;overflow:hidden;background:#fff;color:var(--tx);
+       font-family:"Leelawadee UI",Tahoma,sans-serif;display:flex;flex-direction:column}
+
+  header{padding:20px 40px 16px;border-bottom:3px solid var(--acc);display:flex;align-items:flex-end;gap:26px}
+  header h1{font-size:40px;font-weight:700;letter-spacing:-.5px;line-height:1.1}
+  header .sub{font-size:20px;color:var(--dim);margin-top:4px}
+  header .safety{margin-left:auto;background:var(--warnbg);border:1px solid #f0dcb0;color:var(--warn);
+                 border-radius:9px;padding:10px 16px;font-size:16px;line-height:1.4;max-width:600px;font-weight:600}
+
+  main{flex:1;display:grid;grid-template-columns:400px 54px 540px 54px 1fr;padding:18px 40px 0;gap:0;min-height:0}
+  .col{display:flex;flex-direction:column;gap:12px;min-height:0}
+  .arrow{display:flex;align-items:center;justify-content:center;color:var(--acc)}
+  .arrow svg{width:40px;height:40px}
+
+  .zone{font-size:15px;font-weight:700;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin-bottom:2px}
+
+  .card{border:1.5px solid var(--line);border-radius:11px;padding:11px 14px;background:#fff}
+  .card.k{border-left:5px solid var(--acc)}
+  .card h3{font-size:19px;font-weight:700;line-height:1.25}
+  .card .m{font-size:15px;color:var(--dim);line-height:1.45;margin-top:3px}
+  .card .m b{color:var(--tx);font-weight:600}
+
+  .core{border:2.5px solid var(--acc);border-radius:14px;background:var(--accbg);padding:14px 16px;
+        display:flex;flex-direction:column;gap:10px}
+  .core h2{font-size:26px;font-weight:700;color:var(--acc)}
+  .core .lead{font-size:16px;color:#2a3a4a;line-height:1.45}
+  .axes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ax{background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:9px 11px}
+  .ax .t{font-size:16px;font-weight:700}
+  .ax .v{font-size:14px;color:var(--dim);line-height:1.45;margin-top:2px}
+  .safe{background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:10px 12px}
+  .safe .t{font-size:15px;font-weight:700;color:var(--bad);margin-bottom:5px}
+  .safe ul{list-style:none;font-size:14.5px;line-height:1.55;color:#2a3a4a}
+  .safe li{padding-left:16px;position:relative}
+  .safe li::before{content:"";position:absolute;left:3px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--bad)}
+
+  .outs{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .out{border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff}
+  .out .t{font-size:16px;font-weight:700}
+  .out .d{font-size:14px;color:var(--dim);line-height:1.4;margin-top:2px}
+  .nonet{background:var(--okbg);border:1.5px solid #bfe3cd;color:var(--ok);border-radius:9px;
+         padding:8px 12px;font-size:15px;font-weight:700;text-align:center}
+
+  .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0}
+  .fb{border:2px solid var(--acc);border-radius:12px;padding:12px 14px;background:#fff}
+  .fb h3{font-size:20px;font-weight:700;color:var(--acc)}
+  table.t{width:100%;border-collapse:collapse;margin-top:7px;font-size:14.5px}
+  table.t td{padding:4px 0;border-top:1px solid var(--line2);line-height:1.35}
+  table.t td:first-child{font-weight:600;white-space:nowrap;padding-right:10px}
+  table.t td:last-child{text-align:right;color:var(--dim);white-space:nowrap}
+  table.t tr:first-child td{border-top:0}
+
+  .ch{border:1.5px solid var(--line);border-radius:10px;padding:10px 13px;background:#fff;
+      border-left:5px solid var(--st,var(--acc))}
+  .ch .t{font-size:17px;font-weight:700}
+  .ch .d{font-size:14.5px;color:var(--dim);line-height:1.42;margin-top:2px}
+
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+  .tab{border:1px solid var(--line);border-radius:7px;padding:4px 10px;font-size:14px;color:var(--dim);background:#fbfcfd}
+
+  footer{margin:14px 40px 18px;border-top:2px solid var(--line);padding-top:13px;
+         display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .pr{display:flex;gap:11px;align-items:flex-start}
+  .pr .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;
+         font-size:16px;font-weight:700;display:grid;place-items:center}
+  .pr .x{font-size:15.5px;line-height:1.42}
+  .pr .x b{display:block;font-size:17px;font-weight:700;margin-bottom:1px}
+</style></head>
+<body>
+
+<header>
+  <div>
+    <h1>เครื่องเฝ้าระวังบรรยากาศในพื้นที่อับอากาศ</h1>
+    <div class="sub">ภาพรวมการทำงานของระบบ · การตรวจวัด → การตัดสินสถานะ → การแจ้งเตือนและบันทึกข้อมูล</div>
+  </div>
+  <div class="safety">⚠ เครื่องช่วยเฝ้าระวังและบันทึกข้อมูล — ไม่ใช่เครื่องตรวจวัดก๊าซที่ได้รับการรับรอง
+    การอนุญาตเข้าพื้นที่ต้องใช้เครื่องมือที่ผ่านการสอบเทียบเสมอ</div>
+</header>
+
+<main>
+  <!-- ========== 1. การตรวจวัด ========== -->
+  <div class="col">
+    <div class="zone">1 · การตรวจวัด</div>
+
+    <div class="card k">
+      <h3>SEN0322 — ออกซิเจน</h3>
+      <div class="m">เซลล์เคมีไฟฟ้า · <b>I²C 0x73</b><br>ช่วง 0–25 %vol · ความละเอียด 0.1 %vol</div>
+    </div>
+
+    <div class="card k">
+      <h3>VQ21TB — ก๊าซติดไฟ</h3>
+      <div class="m">Pellistor คู่ · บริดจ์ <b>2.0 ± 0.1 V</b><br>
+        → ADS1115 16 บิต ±0.256 V (I²C 0x48)<br>
+        <b>0.75 mV = 1 %LEL</b> · ย่าน 0–100 %LEL</div>
+    </div>
+
+    <div class="card k">
+      <h3>BME280 — สภาพแวดล้อม</h3>
+      <div class="m">อุณหภูมิ · ความชื้น · ความกดอากาศ · <b>I²C 0x76</b><br>
+        <i>วัดภายในกล่อง สูงกว่าอากาศภายนอก</i></div>
+    </div>
+
+    <div class="card k">
+      <h3>MQ-2 / MQ-4 / MQ-7</h3>
+      <div class="m">กึ่งตัวนำ · อนาล็อกผ่านตัวแบ่ง 10k/10k<br>
+        สอบเทียบ R0 เองในอากาศสะอาด เก็บลง NVS<br>
+        <b>ข้อมูลประกอบ ไม่ใช้ตัดสิน</b></div>
+    </div>
+
+    <div class="fb" style="border-color:var(--line);border-width:1.5px;margin-top:auto">
+      <h3 style="color:var(--tx);font-size:18px">รอบเวลาการทำงาน</h3>
+      <table class="t">
+        <tr><td>อ่านเซนเซอร์ · ตัดสินสถานะ</td><td>1 วินาที</td></tr>
+        <tr><td>วาดจอ OLED</td><td>0.25 วินาที</td></tr>
+        <tr><td>เก็บประวัติในเครื่อง</td><td>5 วินาที</td></tr>
+        <tr><td>ส่งค่าปัจจุบันขึ้นคลาวด์</td><td>2 วินาที</td></tr>
+        <tr><td>ส่งประวัติขึ้นคลาวด์</td><td>10 วินาที</td></tr>
+        <tr><td>อุ่นเครื่องเซนเซอร์ MQ</td><td>3 นาที</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+    stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg></div>
+
+  <!-- ========== 2. การตัดสิน + แสดงผลที่เครื่อง ========== -->
+  <div class="col">
+    <div class="zone">2 · การตัดสินสถานะ · ESP32</div>
+
+    <div class="core">
+      <h2>ตัดสินที่เดียว แล้วกระจายผล</h2>
+      <div class="lead">อ่านเซนเซอร์ทุก <b>1 วินาที</b> → ตัดสินสถานะที่จุดเดียว →
+        ส่งผลเดียวกันไปยังจอ เสียง บันทึกเหตุการณ์ และการแจ้งเตือนทุกช่องทาง</div>
+
+      <div class="axes">
+        <div class="ax"><div class="t">แกนออกซิเจน</div>
+          <div class="v">ปกติ 19.5 – 23.5 %vol<br>ต่ำ / สูง / เซนเซอร์ขัดข้อง</div></div>
+        <div class="ax"><div class="t">แกนก๊าซติดไฟ</div>
+          <div class="v">เกณฑ์อันตราย 10 %LEL<br>ปกติ / เกินเกณฑ์ / เชื่อถือไม่ได้</div></div>
+      </div>
+
+      <div class="safe">
+        <div class="t">กลไกความปลอดภัยในการตัดสิน</div>
+        <ul>
+          <li>สองแกนแยกกัน — อันตรายหนึ่งไม่บังอีกอันตรายหนึ่ง</li>
+          <li>O₂ ต่ำกว่า 10 %vol → หยุดรายงาน %LEL (เผาก๊าซไม่ได้)</li>
+          <li>ค่าที่เป็นไปไม่ได้ถูกปฏิเสธ ไม่นำไปเทียบเกณฑ์</li>
+          <li>ถึง 60 %LEL → ค้างสัญญาณจนกว่าคนจะกดรับทราบ</li>
+          <li>เตือนทันทีที่ถึงเกณฑ์ · เลิกเตือนถูกหน่วงเวลา</li>
+          <li>Watchdog 15 วินาที — ค้างเมื่อไรรีเซ็ตเอง</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="zone" style="margin-top:2px">3 · แสดงผลและเตือนที่ตัวเครื่อง</div>
+    <div class="outs">
+      <div class="out"><div class="t">จอ OLED 2.42"</div><div class="d">9 หน้า · กราฟ · รายงานสรุป<br>ดับเองเมื่อไม่มีคนกด 2 นาที</div></div>
+      <div class="out"><div class="t">จอ 7-segment ×2</div><div class="d">O₂ (%vol) · %LEL<br>อ่านจากระยะไกล · กะพริบเมื่อเกินเกณฑ์</div></div>
+      <div class="out"><div class="t">ไฟสถานะ ×2</div><div class="d">เขียว = อยู่ในเกณฑ์<br>แดง = ผิดเกณฑ์หรือเชื่อไม่ได้</div></div>
+      <div class="out"><div class="t">บัซเซอร์</div><div class="d">เสียงเตือนที่จุดติดตั้ง<br>ปิดชั่วคราวได้จากแผงแอดมิน</div></div>
+    </div>
+    <div class="nonet">✓ ทั้งสี่อย่างนี้ทำงานได้โดยไม่ต้องมีเครือข่าย</div>
+  </div>
+
+  <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+    stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg></div>
+
+  <!-- ========== 4-6. คลาวด์ · แจ้งเตือน · หน้าเว็บ ========== -->
+  <div class="col">
+    <div class="zone">4 · บันทึกขึ้นคลาวด์ · WiFi</div>
+
+    <div class="rgrid" style="grid-template-columns:1fr">
+      <div class="fb">
+        <h3>Firebase Realtime Database</h3>
+        <table class="t">
+          <tr><td>/current — ค่าล่าสุดและสถานะ</td><td>ทุก 2 วินาที</td></tr>
+          <tr><td>/history · historyLel · historyEnv</td><td>ทุก 10 วินาที</td></tr>
+          <tr><td>/events — บันทึกเหตุการณ์เป็นช่วง</td><td>เมื่อเกิดเหตุ</td></tr>
+          <tr><td>/cmd — คำสั่งจากแผงแอดมิน</td><td>กล่องอ่านทุก 5 วินาที</td></tr>
+        </table>
+        <div class="m" style="font-size:14.5px;color:var(--dim);line-height:1.45;margin-top:8px">
+          <b>กล่องเป็นผู้เขียนเอง</b> — ไม่ต้องเปิดหน้าเว็บค้างไว้ ข้อมูลย้อนหลังก็ครบ
+        </div>
+      </div>
+    </div>
+
+    <div class="zone" style="margin-top:4px">5 · แจ้งเตือนออกนอกเครื่อง</div>
+    <div class="rgrid">
+      <div class="ch" style="--st:var(--ok)">
+        <div class="t">LINE Messaging API</div>
+        <div class="d">เข้าแชทของทีม · <b>2 บัญชีสำรองกัน</b><br>
+          โควตาเต็ม (429) → สลับบัญชีแล้วส่งซ้ำทันที<br>ขึ้นเดือนใหม่ล้างสถานะเอง</div>
+      </div>
+      <div class="ch" style="--st:var(--acc)">
+        <div class="t">OneSignal Push</div>
+        <div class="d">ขึ้นหน้าจอมือถือที่ล็อกอยู่<br>ไม่ต้องเปิดแอปค้าง · ไม่จำกัดจำนวน</div>
+      </div>
+    </div>
+    <div class="ch" style="--st:var(--warn)">
+      <div class="t">กลไกกันการเตือนรัว</div>
+      <div class="d">เว้นระยะขั้นต่ำระหว่างข้อความ · แยกข้อความออกซิเจนออกจากก๊าซติดไฟชัดเจน ·
+        ข้อความทดสอบติดป้าย [ทดสอบ] เสมอ</div>
+    </div>
+
+    <div class="zone" style="margin-top:auto">6 · หน้าเว็บแสดงผลระยะไกล</div>
+    <div class="fb" style="border-color:var(--line);border-width:1.5px">
+      <h3 style="color:var(--tx);font-size:19px">Dashboard · ติดตั้งเป็นแอปบนมือถือได้ (PWA)</h3>
+      <div class="tabs">
+        <span class="tab">ภาพรวม</span><span class="tab">ผังอุปกรณ์</span>
+        <span class="tab">ข้อมูลย้อนหลัง</span><span class="tab">Heatmap</span>
+        <span class="tab">รายงานสรุป</span><span class="tab">แผงแอดมิน</span>
+      </div>
+      <div class="m" style="font-size:14.5px;color:var(--dim);line-height:1.45;margin-top:8px">
+        กราฟสเกลคงที่ · ซูมได้ · แถบเหตุการณ์ · สั่งปลายทางแจ้งเตือนและปิดเสียงได้จากหน้าเว็บ
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="pr"><div class="n">1</div><div class="x"><b>ตัดสินที่เดียว</b>
+    กระจายผลเดียวกันไปทุกช่องทาง จอ เสียง บันทึก และการแจ้งเตือนจึงไม่เถียงกันเอง</div></div>
+  <div class="pr"><div class="n">2</div><div class="x"><b>อ่านไม่ได้ ≠ ศูนย์</b>
+    ค่าที่อ่านไม่ได้รายงานเป็น “ไม่มีข้อมูล” เพราะเลขศูนย์จะถูกอ่านว่าปลอดภัย</div></div>
+  <div class="pr"><div class="n">3</div><div class="x"><b>ผิดไปทางปลอดภัย</b>
+    เมื่อไม่แน่ใจ ให้เตือนไว้ก่อน และหยุดแสดงตัวเลขที่เชื่อถือไม่ได้ทันที</div></div>
+  <div class="pr"><div class="n">4</div><div class="x"><b>บันทึกได้เองตลอดเวลา</b>
+    กล่องเขียนข้อมูลขึ้นคลาวด์เอง ตรวจสอบย้อนหลังได้แม้ไม่มีใครเฝ้าดู</div></div>
+</footer>
+
+</body></html>

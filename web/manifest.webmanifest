@@ -1,0 +1,17 @@
+{
+  "name": "Confined Space Monitor",
+  "short_name": "CS Monitor",
+  "description": "เครื่องเฝ้าระวังพื้นที่อับอากาศ - ออกซิเจน อุณหภูมิ ความชื้น และก๊าซติดไฟ",
+  "lang": "th",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#12171d",
+  "theme_color": "#0b5fbb",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
